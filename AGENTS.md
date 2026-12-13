@@ -1,3 +1,12 @@
+# Project rules
+
+- Lovable Cloud is used for sign-in only (built-in auth users). Never add tables, migrations, RPCs or `supabase.from(...)` data queries, a `profiles` table included: app data will live on AWS (DynamoDB behind Lambdas) in later milestones, and a second data store would diverge from it.
+- Browser code uses only the publishable backend key; a service-role key never appears in client code, commits or prompts.
+- React component files are `PascalCase.tsx` (e.g. `FeatureCard.tsx`), shadcn files in `src/components/ui/` and route files excepted; hooks and utils keep camelCase (`useAuthSession.ts`). Why: one convention keeps components findable.
+- No real-looking personal data in code, placeholders or tests: use `cruiser@example.com` / `Test Cruiser`. Why: the repo is shared publicly and git history is permanent.
+- The app is dark-only: `:root` and `.dark` share one palette in `src/styles.css`.
+- Sign-in lives at `/auth`, sign-up at `/signup`, both rendering `AuthForm`; signed-in pages live under `src/routes/_authenticated/`.
+
 <!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
